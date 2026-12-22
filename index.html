@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f7">
+  <meta name="description" content="Sample City Clinic offers general medicine, child care, skin care, heart care and dental care, with online and in-person appointments.">
+  <title>Sample City Clinic — Care that feels clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8f7;
+      --surface: #ffffff;
+      --surface-soft: #eaf2f0;
+      --surface-raised: #ffffff;
+      --text: #172b29;
+      --muted: #526663;
+      --muted-strong: #3d514e;
+      --border: #d8e3e0;
+      --primary: #1d5c57;
+      --primary-hover: #174b47;
+      --primary-contrast: #ffffff;
+      --secondary: #e6f1ee;
+      --success: #176b4d;
+      --success-bg: #e7f4ed;
+      --warning: #805300;
+      --warning-bg: #fff4d6;
+      --error: #b42318;
+      --error-bg: #fff0ee;
+      --emergency: #a52b24;
+      --emergency-soft: #fff0ed;
+      --shadow-sm: 0 2px 8px rgba(23, 43, 41, .06);
+      --shadow-md: 0 14px 36px rgba(23, 43, 41, .10);
+      --shadow-lg: 0 24px 64px rgba(23, 43, 41, .13);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --focus: #2169a8;
+      --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      --font-heading: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+      --container: 1160px;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101b1a;
+      --surface: #172725;
+      --surface-soft: #203632;
+      --surface-raised: #1c302d;
+      --text: #f2f7f6;
+      --muted: #b0c3bf;
+      --muted-strong: #d0dfdc;
+      --border: #36504b;
+      --primary: #a7ded3;
+      --primary-hover: #c1ebe3;
+      --primary-contrast: #102a26;
+      --secondary: #243c39;
+      --success: #91d6b3;
+      --success-bg: #173d30;
+      --warning: #f4ce79;
+      --warning-bg: #443719;
+      --error: #ffaaa2;
+      --error-bg: #482622;
+      --emergency: #ff9f97;
+      --emergency-soft: #432523;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, .18);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, .22);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, .30);
+      --focus: #91c8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    img, svg { display: block; }
+    .skip-link { position: fixed; left: 12px; top: 12px; z-index: 1000; transform: translateY(-160%); padding: 10px 14px; background: var(--surface); color: var(--text); border-radius: 8px; box-shadow: var(--shadow-md); }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--bg) 91%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+    }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex: 0 0 auto; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--primary); color: var(--primary-contrast); box-shadow: var(--shadow-sm); }
+    .brand-name { font-family: var(--font-heading); font-size: 16px; line-height: 1.15; font-weight: 800; letter-spacing: -.4px; }
+    .brand-caption { display: block; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; margin-top: 4px; }
+    .nav-wrap { display: flex; align-items: center; gap: 26px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted-strong); text-decoration: none; font-weight: 600; font-size: 14px; transition: color .18s ease; }
+    .nav-links a:hover { color: var(--primary); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle, .menu-toggle { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); }
+    .menu-toggle { display: none; }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 20px; border: 1px solid transparent; border-radius: var(--radius-pill); text-decoration: none; font-weight: 700; font-size: 14px; line-height: 1.2; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: var(--primary-contrast); box-shadow: 0 6px 14px color-mix(in srgb, var(--primary) 20%, transparent); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { border-color: var(--border); background: var(--surface); color: var(--text); }
+    .btn-small { min-height: 44px; padding: 9px 15px; font-size: 13px; }
+    .hero { padding: 62px 0 38px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); background: var(--secondary); border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border)); border-radius: var(--radius-pill); padding: 7px 12px; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -.035em; line-height: 1.15; }
+    .hero h1 { max-width: 650px; margin: 18px 0 18px; font-size: clamp(38px, 5vw, 62px); font-weight: 800; }
+    .hero h1 span { color: var(--primary); }
+    .hero-copy { max-width: 570px; margin-bottom: 27px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-note { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; margin-top: 22px; }
+    .hero-note svg { color: var(--success); flex: 0 0 auto; }
+    .hero-visual { min-height: 420px; position: relative; display: grid; place-items: center; isolation: isolate; }
+    .visual-orbit { position: absolute; width: min(390px, 85%); aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent); border-radius: 50%; z-index: -1; }
+    .visual-orbit::before, .visual-orbit::after { content: ''; position: absolute; border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); border-radius: 50%; inset: 26px; }
+    .visual-orbit::after { inset: 55px; }
+    .visual-core { width: min(290px, 67%); aspect-ratio: 1; border-radius: 48% 52% 44% 56% / 48% 42% 58% 52%; background: linear-gradient(145deg, var(--surface-soft), color-mix(in srgb, var(--primary) 18%, var(--surface))); display: grid; place-items: center; box-shadow: var(--shadow-lg); transform: rotate(-7deg); }
+    .visual-core svg { width: 52%; height: auto; color: var(--primary); transform: rotate(7deg); }
+    .floating-card { position: absolute; display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 16px; box-shadow: var(--shadow-md); }
+    .floating-card strong { display: block; font-family: var(--font-heading); font-size: 13px; }
+    .floating-card small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .floating-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--success-bg); color: var(--success); }
+    .float-top { top: 52px; left: 0; }
+    .float-bottom { right: -2px; bottom: 54px; }
+    .emergency-strip { margin-top: 22px; border: 1px solid color-mix(in srgb, var(--emergency) 24%, var(--border)); border-radius: var(--radius-md); background: var(--emergency-soft); padding: 14px 17px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .emergency-left { display: flex; align-items: center; gap: 12px; }
+    .emergency-icon { width: 38px; height: 38px; display: grid; flex: 0 0 auto; place-items: center; color: var(--primary-contrast); background: var(--emergency); border-radius: 12px; }
+    .emergency-strip strong { display: block; color: var(--emergency); font-size: 14px; }
+    .emergency-strip p { margin: 1px 0 0; color: var(--muted-strong); font-size: 12px; }
+    .emergency-number { color: var(--emergency); font-family: var(--font-heading); font-size: 17px; font-weight: 800; white-space: nowrap; }
+    .trust-band { padding: 28px 0 50px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .trust-item { padding: 22px 24px; display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .trust-item + .trust-item { border-left: 1px solid var(--border); }
+    .trust-icon { width: 42px; height: 42px; border-radius: 13px; background: var(--surface-soft); color: var(--primary); display: grid; place-items: center; flex: 0 0 auto; }
+    .trust-item strong { display: block; font-family: var(--font-heading); font-size: 15px; }
+    .trust-item span { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
+    .section { padding: 68px 0; }
+    .section-soft { background: var(--surface-soft); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 26px; margin-bottom: 30px; }
+    .section-kicker { color: var(--primary); text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: .1em; margin-bottom: 9px; }
+    .section-heading h2 { font-size: clamp(29px, 3vw, 39px); margin-bottom: 9px; }
+    .section-heading p { color: var(--muted); max-width: 580px; margin-bottom: 0; }
+    .service-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .service-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 21px 18px; min-height: 150px; }
+    .service-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: var(--surface-soft); color: var(--primary); margin-bottom: 17px; }
+    .service-card h3 { font-size: 15px; letter-spacing: -.02em; margin: 0 0 5px; }
+    .service-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 70px; align-items: start; }
+    .about-panel { padding: 27px; border-radius: var(--radius-lg); background: var(--primary); color: var(--primary-contrast); position: relative; overflow: hidden; }
+    .about-panel::after { content: '+'; position: absolute; right: 10px; bottom: -72px; font-size: 220px; line-height: 1; font-weight: 700; opacity: .08; }
+    .about-number { font-family: var(--font-heading); font-size: 58px; line-height: 1; font-weight: 800; letter-spacing: -.06em; }
+    .about-panel p { margin: 10px 0 0; max-width: 240px; color: color-mix(in srgb, var(--primary-contrast) 86%, transparent); font-size: 14px; }
+    .about-copy h2 { font-size: 33px; margin-bottom: 15px; }
+    .about-copy > p { color: var(--muted); line-height: 1.8; }
+    .about-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 22px; padding: 0; margin: 20px 0 0; list-style: none; }
+    .about-list li { display: flex; align-items: start; gap: 9px; color: var(--muted-strong); font-size: 14px; }
+    .about-list svg { color: var(--success); flex: 0 0 auto; margin-top: 3px; }
+    .doctor-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-select { min-height: 44px; padding: 9px 38px 9px 13px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
+    .doctor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .doctor-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 21px; box-shadow: var(--shadow-sm); min-width: 0; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .doctor-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+    .doctor-card[hidden] { display: none; }
+    .doctor-top { display: flex; align-items: center; gap: 13px; margin-bottom: 17px; }
+    .doctor-avatar { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--avatar-bg, var(--surface-soft)); color: var(--avatar-fg, var(--primary)); font-family: var(--font-heading); font-weight: 800; font-size: 18px; flex: 0 0 auto; }
+    .doctor-name { margin: 0 0 3px; font-family: var(--font-heading); font-size: 16px; letter-spacing: -.02em; }
+    .doctor-specialty { color: var(--muted); font-size: 12px; margin: 0; }
+    .doctor-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 9px; padding: 15px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .detail-label { color: var(--muted); display: block; font-size: 11px; margin-bottom: 2px; }
+    .detail-value { color: var(--text); display: block; font-size: 13px; font-weight: 700; }
+    .doctor-bottom { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+    .availability { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--success); }
+    .availability::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .availability.tomorrow { color: var(--warning); }
+    .availability.booked { color: var(--error); }
+    .availability.online { color: var(--primary); }
+    .doctor-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .fee { color: var(--muted); font-size: 12px; }
+    .fee strong { color: var(--text); font-size: 15px; }
+    .doctor-card .btn { min-width: 100px; }
+    .doctor-card .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .no-doctors { grid-column: 1 / -1; padding: 48px 24px; text-align: center; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+    .no-doctors-icon { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 14px; border-radius: 18px; background: var(--surface-soft); color: var(--muted); }
+    .no-doctors h3 { margin: 0 0 7px; font-size: 20px; }
+    .no-doctors p { color: var(--muted); margin-bottom: 18px; font-size: 14px; }
+    .appointment-section { background: var(--surface-soft); }
+    .appointment-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 54px; align-items: start; }
+    .appointment-intro h2 { font-size: clamp(30px, 3vw, 40px); margin-bottom: 15px; }
+    .appointment-intro > p { color: var(--muted); line-height: 1.8; }
+    .appointment-points { display: grid; gap: 13px; margin-top: 27px; }
+    .appointment-point { display: flex; align-items: center; gap: 12px; color: var(--muted-strong); font-size: 14px; }
+    .appointment-point svg { color: var(--primary); flex: 0 0 auto; }
+    .appointment-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md); }
+    .form-heading { margin-bottom: 22px; }
+    .form-heading h3 { font-size: 22px; margin: 0 0 5px; }
+    .form-heading p { color: var(--muted); font-size: 13px; margin: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { min-width: 0; }
+    .field-full { grid-column: 1 / -1; }
+    .field label, .fieldset-label { display: block; color: var(--muted-strong); font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+    .required { color: var(--error); }
+    .field input, .field select, .field textarea { width: 100%; min-height: 47px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+    .field textarea { resize: vertical; min-height: 94px; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 17%, transparent); background: var(--surface); }
+    .field [aria-invalid="true"] { border-color: var(--error); background: var(--error-bg); }
+    .field-error { display: block; min-height: 16px; margin-top: 4px; color: var(--error); font-size: 11px; }
+    .consultation-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .radio-option { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted-strong); font-size: 13px; cursor: pointer; }
+    .radio-option:has(input:checked) { border-color: var(--primary); background: var(--secondary); color: var(--text); }
+    .radio-option input { accent-color: var(--primary); }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+    .form-privacy { color: var(--muted); font-size: 11px; max-width: 280px; margin: 0; }
+    .submit-btn { min-width: 155px; }
+    .submit-btn[disabled] { opacity: .75; cursor: wait; }
+    .form-status { display: none; margin-top: 17px; padding: 13px 15px; border-radius: 11px; font-size: 13px; }
+    .form-status.show { display: block; }
+    .form-status.error { color: var(--error); background: var(--error-bg); border: 1px solid color-mix(in srgb, var(--error) 24%, transparent); }
+    .form-status.success { color: var(--success); background: var(--success-bg); border: 1px solid color-mix(in srgb, var(--success) 24%, transparent); }
+    .form-status.loading { color: var(--muted-strong); background: var(--surface-soft); border: 1px solid var(--border); }
+    .loading-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; animation: pulse 1s infinite ease-in-out; }
+    @keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+    .policy-note { margin: 18px 0 0; padding-top: 15px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .footer { padding: 34px 0; background: var(--surface); border-top: 1px solid var(--border); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .footer p { color: var(--muted); font-size: 12px; margin: 0; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-size: 12px; text-decoration: none; }
+    .footer-links a:hover { color: var(--primary); }
+    .design-system { padding: 62px 0; border-top: 1px solid var(--border); }
+    .design-system summary { color: var(--primary); font-weight: 800; cursor: pointer; }
+    .design-system-content { padding-top: 25px; }
+    .token-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 18px 0 28px; }
+    .token { overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .swatch { height: 52px; }
+    .token p { margin: 0; padding: 8px; color: var(--muted); font-size: 10px; }
+    .token strong { display: block; color: var(--text); font-size: 11px; }
+    .theme-copy { color: var(--muted); max-width: 850px; font-size: 14px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 980px) {
+      .hero-grid { gap: 24px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
+      .trust-item:nth-child(4) { border-top: 1px solid var(--border); }
+      .service-grid { grid-template-columns: repeat(3, 1fr); }
+      .doctor-grid { grid-template-columns: repeat(2, 1fr); }
+      .appointment-layout { gap: 28px; }
+    }
+    @media (max-width: 767px) {
+      .container { width: min(100% - 36px, var(--container)); }
+      .header-inner { min-height: 68px; }
+      .nav-wrap { gap: 10px; }
+      .menu-toggle { display: inline-grid; }
+      .nav-links { display: none; position: absolute; left: 18px; right: 18px; top: 65px; padding: 15px; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-md); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; border-radius: 8px; }
+      .nav-links a:hover { background: var(--surface-soft); }
+      .header-actions > .btn { display: none; }
+      .hero { padding: 42px 0 22px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 14px; }
+      .hero h1 { font-size: clamp(36px, 10vw, 50px); }
+      .hero-copy { font-size: 15px; }
+      .hero-visual { min-height: 320px; }
+      .visual-orbit { width: 280px; }
+      .visual-core { width: 205px; }
+      .float-top { top: 24px; left: 0; }
+      .float-bottom { right: 0; bottom: 24px; }
+      .emergency-strip { align-items: flex-start; flex-direction: column; }
+      .trust-band { padding: 20px 0 35px; }
+      .trust-item { padding: 17px 13px; gap: 9px; }
+      .trust-icon { width: 36px; height: 36px; }
+      .trust-item strong { font-size: 13px; }
+      .trust-item span { font-size: 11px; }
+      .section { padding: 52px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card { min-height: 140px; padding: 17px 14px; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .about-panel { min-height: 180px; }
+      .about-list { grid-template-columns: 1fr; }
+      .doctor-tools { width: 100%; }
+      .filter-select { flex: 1; min-width: 0; }
+      .doctor-grid { grid-template-columns: 1fr; }
+      .appointment-layout { grid-template-columns: 1fr; gap: 25px; }
+      .appointment-card { padding: 21px 17px; }
+      .form-grid { grid-template-columns: 1fr; gap: 11px; }
+      .field-full { grid-column: auto; }
+      .form-footer { align-items: stretch; flex-direction: column; }
+      .form-footer .btn { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .token-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 28px); }
+      .brand-name { font-size: 14px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .theme-toggle, .menu-toggle { width: 44px; height: 44px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .service-grid { gap: 10px; }
+      .service-card h3 { font-size: 14px; }
+      .trust-item { padding: 14px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Sample City Clinic home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3Z" fill="currentColor"/></svg>
+        </span>
+        <span><span class="brand-name">Sample City Clinic</span><span class="brand-caption">Care with clarity</span></span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#care">Our care</a>
+          <a href="#doctors">Doctors</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="btn btn-primary btn-small" href="#appointment">Book appointment <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Thoughtful care, close to home</div>
+            <h1 id="heroTitle">Healthcare that puts <span>you at ease.</span></h1>
+            <p class="hero-copy">From everyday check-ups to specialist support, find clear information, experienced doctors and a care option that works for your day.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#appointment">Book an appointment <span aria-hidden="true">→</span></a>
+              <a class="btn btn-secondary" href="#doctors">Meet our doctors</a>
+            </div>
+            <p class="hero-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> In-person and online consultations available.</p>
+          </div>
+          <div class="hero-visual" aria-label="Illustration representing supportive healthcare" role="img">
+            <div class="visual-orbit"></div>
+            <div class="visual-core">
+              <svg viewBox="0 0 180 180" fill="none" aria-hidden="true"><path d="M90 20v140M20 90h140" stroke="currentColor" stroke-width="22" stroke-linecap="round"/><circle cx="90" cy="90" r="66" stroke="currentColor" stroke-width="3" opacity=".25"/></svg>
+            </div>
+            <div class="floating-card float-top"><span class="floating-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><strong>Care across 5 departments</strong><small>Support for different needs</small></span></div>
+            <div class="floating-card float-bottom"><span class="floating-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><strong>Open 6 days a week</strong><small>Mon–Sat · 9 AM–8 PM</small></span></div>
+          </div>
+        </div>
+        <div class="emergency-strip" role="note" aria-label="Emergency care information">
+          <div class="emergency-left">
+            <span class="emergency-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3Z" fill="currentColor"/></svg></span>
+            <div><strong>Emergency care is available 24 hours a day</strong><p>For urgent help, use the clinic emergency contact below. This is a sample clinic listing.</p></div>
+          </div>
+          <div class="emergency-number">00000 00000 <span style="font:500 10px var(--font-body);display:block;text-align:right">Sample number</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-band" aria-label="Clinic information">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3 14.8 8.7 21 9.6l-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><strong>12 years</strong><span>of experience</span></span></div>
+        <div class="trust-item"><span class="trust-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-5 8 5v12h-6v-7h-4v7H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span><strong>5 departments</strong><span>One clinic, varied care</span></span></div>
+        <div class="trust-item"><span class="trust-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><strong>Mon–Sat</strong><span>9 AM–8 PM</span></span></div>
+        <div class="trust-item"><span class="trust-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5V20h-6v-5H9v5H3v-8.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span><strong>Easy parking</strong><span>Behind the building</span></span></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="care" aria-labelledby="careTitle">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">How we can help</div><h2 id="careTitle">Care for every chapter.</h2><p>Explore the services available at Sample City Clinic and choose the department that fits your needs.</p></div></div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-icon" aria-hidden="true">✚</span><h3>General Medicine</h3><p>Everyday health and check-ups</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">♡</span><h3>Child Care</h3><p>Support for growing families</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">◌</span><h3>Skin Care</h3><p>Care for skin health</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">♥</span><h3>Heart Care</h3><p>Heart and cardiovascular care</p></article>
+          <article class="service-card"><span class="service-icon" aria-hidden="true">✧</span><h3>Dental Care</h3><p>Care for teeth and oral health</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-panel"><div class="about-number">12<span style="font-size:27px;letter-spacing:0"> yrs</span></div><p>12 years of experience serving the Sample City community.</p></div>
+        <div class="about-copy"><div class="section-kicker">A little about us</div><h2 id="aboutTitle">Good care starts with feeling heard.</h2><p>Sample City Clinic provides general medicine, child care, skin care, heart care and dental care. Our team offers online and in-person consultations, with clear appointment information so you can plan your visit with confidence.</p><ul class="about-list"><li>✓ Monday to Saturday, 9 AM–8 PM</li><li>✓ Emergency care available 24/7</li><li>✓ Online and in-person consultations</li><li>✓ Parking behind the building</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="doctors" aria-labelledby="doctorsTitle">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-kicker">Meet your care team</div><h2 id="doctorsTitle">Doctors you can plan around.</h2><p>Compare experience, fees and schedules before choosing who to see.</p></div><div class="doctor-tools"><label class="sr-only" for="availabilityFilter">Filter doctors by availability</label><select id="availabilityFilter" class="filter-select"><option value="all">All availability</option><option value="today">Available today</option><option value="tomorrow">Tomorrow</option><option value="booked">Fully booked this week</option><option value="online">Online only</option><option value="weekend">Available this weekend</option></select></div></div>
+        <div class="doctor-grid" id="doctorGrid" aria-live="polite">
+          <article class="doctor-card" data-status="today"><div class="doctor-top"><div class="doctor-avatar" style="--avatar-bg:#e6f1ee;--avatar-fg:#1d5c57">AE</div><div><h3 class="doctor-name">Dr. A. Example</h3><p class="doctor-specialty">General Medicine</p></div></div><div class="doctor-details"><div><span class="detail-label">Experience</span><span class="detail-value">14 years</span></div><div><span class="detail-label">Consultation fee</span><span class="detail-value">₹500</span></div><div><span class="detail-label">Schedule</span><span class="detail-value">Mon–Fri, 9–1</span></div><div><span class="detail-label">Availability</span><span class="availability">Available today</span></div></div><div class="doctor-actions"><span class="fee">In-person & online</span><button class="btn btn-primary btn-small book-doctor" data-doctor="Dr. A. Example" data-department="General Medicine">Book</button></div></article>
+          <article class="doctor-card" data-status="today"><div class="doctor-top"><div class="doctor-avatar" style="--avatar-bg:#fff1df;--avatar-fg:#805300">BE</div><div><h3 class="doctor-name">Dr. B. Example</h3><p class="doctor-specialty">Child Care</p></div></div><div class="doctor-details"><div><span class="detail-label">Experience</span><span class="detail-value">9 years</span></div><div><span class="detail-label">Consultation fee</span><span class="detail-value">₹600</span></div><div><span class="detail-label">Schedule</span><span class="detail-value">Mon–Sat, 10–4</span></div><div><span class="detail-label">Availability</span><span class="availability">Available today</span></div></div><div class="doctor-actions"><span class="fee">In-person & online</span><button class="btn btn-primary btn-small book-doctor" data-doctor="Dr. B. Example" data-department="Child Care">Book</button></div></article>
+          <article class="doctor-card" data-status="tomorrow"><div class="doctor-top"><div class="doctor-avatar" style="--avatar-bg:#f4eafa;--avatar-fg:#6b4281">CE</div><div><h3 class="doctor-name">Dr. C. Example</h3><p class="doctor-specialty">Skin Care</p></div></div><div class="doctor-details"><div><span class="detail-label">Experience</span><span class="detail-value">6 years</span></div><div><span class="detail-label">Consultation fee</span><span class="detail-value">₹700</span></div><div><span class="detail-label">Schedule</span><span class="detail-value">Tue–Sat, 2–8</span></div><div><span class="detail-label">Availability</span><span class="availability tomorrow">Next available tomorrow</span></div></div><div class="doctor-actions"><span class="fee">In-person & online</span><button class="btn btn-primary btn-small book-doctor" data-doctor="Dr. C. Example" data-department="Skin Care">Book</button></div></article>
+          <article class="doctor-card" data-status="booked"><div class="doctor-top"><div class="doctor-avatar" style="--avatar-bg:#e9effa;--avatar-fg:#355b91">DE</div><div><h3 class="doctor-name">Dr. D. Example</h3><p class="doctor-specialty">Heart Care</p></div></div><div class="doctor-details"><div><span class="detail-label">Experience</span><span class="detail-value">21 years</span></div><div><span class="detail-label">Consultation fee</span><span class="detail-value">₹1,200</span></div><div><span class="detail-label">Schedule</span><span class="detail-value">Mon, Wed, Fri 11–3</span></div><div><span class="detail-label">Availability</span><span class="availability booked">Fully booked this week</span></div></div><div class="doctor-actions"><span class="fee">Check again later</span><button class="btn btn-secondary btn-small" type="button" disabled>Unavailable</button></div></article>
+          <article class="doctor-card" data-status="today"><div class="doctor-top"><div class="doctor-avatar" style="--avatar-bg:#eaf0fb;--avatar-fg:#3e5c8a">EE</div><div><h3 class="doctor-name">Dr. E. Example</h3><p class="doctor-specialty">Dental Care</p></div></div><div class="doctor-details"><div><span class="detail-label">Experience</span><span class="detail-value">11 years</span></div><div><span class="detail-label">Consultation fee</span><span class="detail-value">₹500</span></div><div><span class="detail-label">Schedule</span><span class="detail-value">Mon–Sat, 9–6</span></div><div><span class="detail-label">Availability</span><span class="availability">Available today</span></div></div><div class="doctor-actions"><span class="fee">In-person & online</span><button class="btn btn-primary btn-small book-doctor" data-doctor="Dr. E. Example" data-department="Dental Care">Book</button></div></article>
+          <article class="doctor-card" data-status="online"><div class="doctor-top"><div class="doctor-avatar" style="--avatar-bg:#e7f3ef;--avatar-fg:#1d5c57">FE</div><div><h3 class="doctor-name">Dr. F. Example</h3><p class="doctor-specialty">General Medicine</p></div></div><div class="doctor-details"><div><span class="detail-label">Experience</span><span class="detail-value">4 years</span></div><div><span class="detail-label">Consultation fee</span><span class="detail-value">₹400</span></div><div><span class="detail-label">Schedule</span><span class="detail-value">Mon–Sat, 3–8</span></div><div><span class="detail-label">Availability</span><span class="availability online">Online only</span></div></div><div class="doctor-actions"><span class="fee">Online consultation</span><button class="btn btn-primary btn-small book-doctor" data-doctor="Dr. F. Example" data-department="General Medicine">Book</button></div></article>
+          <div class="no-doctors" id="noDoctors" hidden><span class="no-doctors-icon">⌕</span><h3>No doctors available</h3><p>There are no doctors matching this availability right now. Try another filter.</p><button class="btn btn-secondary btn-small" id="clearFilter" type="button">Show all doctors</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section appointment-section" id="appointment" aria-labelledby="appointmentTitle">
+      <div class="container appointment-layout">
+        <div class="appointment-intro"><div class="section-kicker">Your next step</div><h2 id="appointmentTitle">Let’s arrange a time that works.</h2><p>Share a few details and your preferred appointment. The form will check the required information before showing a confirmation.</p><div class="appointment-points"><div class="appointment-point">✓ Choose in-person or online</div><div class="appointment-point">✓ See doctor fees before you book</div><div class="appointment-point">✓ Bring any previous reports</div></div></div>
+        <form class="appointment-card" id="appointmentForm" novalidate>
+          <div class="form-heading"><h3>Request an appointment</h3><p>Fields marked <span class="required">*</span> are required.</p></div>
+          <div class="form-grid">
+            <div class="field"><label for="patientName">Full name <span class="required">*</span></label><input id="patientName" name="patientName" autocomplete="name" placeholder="e.g. Asha Patel" required><span class="field-error" id="patientNameError"></span></div>
+            <div class="field"><label for="phone">Phone number <span class="required">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit phone number" required><span class="field-error" id="phoneError"></span></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="field-error" id="emailError"></span></div>
+            <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Age in years"><span class="field-error" id="ageError"></span></div>
+            <div class="field"><label for="department">Department <span class="required">*</span></label><select id="department" name="department" required><option value="">Choose a department</option><option>General Medicine</option><option>Child Care</option><option>Skin Care</option><option>Heart Care</option><option>Dental Care</option></select><span class="field-error" id="departmentError"></span></div>
+            <div class="field"><label for="doctor">Preferred doctor</label><select id="doctor" name="doctor"><option value="">No preference</option><option>Dr. A. Example</option><option>Dr. B. Example</option><option>Dr. C. Example</option><option>Dr. D. Example</option><option>Dr. E. Example</option><option>Dr. F. Example</option></select><span class="field-error" id="doctorError"></span></div>
+            <div class="field"><label for="date">Preferred date <span class="required">*</span></label><input id="date" name="date" type="date" required><span class="field-error" id="dateError"></span></div>
+            <div class="field"><label for="time">Preferred time <span class="required">*</span></label><select id="time" name="time" required><option value="">Choose a time</option><option>9:00 AM – 11:00 AM</option><option>11:00 AM – 1:00 PM</option><option>2:00 PM – 4:00 PM</option><option>4:00 PM – 6:00 PM</option><option>6:00 PM – 8:00 PM</option></select><span class="field-error" id="timeError"></span></div>
+            <fieldset class="field field-full" style="border:0;padding:0;margin:0"><legend class="fieldset-label">Consultation type <span class="required">*</span></legend><div class="consultation-options"><label class="radio-option"><input type="radio" name="consultationType" value="In person" checked> In person</label><label class="radio-option"><input type="radio" name="consultationType" value="Online"> Online</label></div></fieldset>
+            <div class="field field-full"><label for="problem">How can we help? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="problem" name="problem" placeholder="Briefly tell us what you would like the doctor to know."></textarea></div>
+          </div>
+          <div class="form-footer"><p class="form-privacy">This prototype does not send or store your details. Do not enter sensitive medical information.</p><button class="btn btn-primary submit-btn" id="submitButton" type="submit">Request appointment <span aria-hidden="true">→</span></button></div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          <p class="policy-note">Appointments can be cancelled up to 2 hours before. Bring old reports. This form is not for emergencies. For urgent care, contact the clinic emergency service. Emergency contact shown above is sample information and must be verified before real-world use.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="design-system" id="design-system">
+      <div class="container">
+        <details>
+          <summary>Design system &amp; theme sheet</summary>
+          <div class="design-system-content">
+            <div class="section-kicker">Visual language</div><h2 style="font-size:30px;margin-bottom:8px">Calm, clear, dependable.</h2>
+            <p class="theme-copy">The light theme uses deep teal for primary actions, a soft green-grey canvas and dark ink text. The dark theme uses layered green-charcoal surfaces and a pale teal action colour rather than simply inverting the light palette. Emergency red is reserved for emergency information and destructive/error states.</p>
+            <h3 style="font-size:18px;margin:25px 0 10px">Light theme tokens</h3>
+            <div class="token-grid">
+              <div class="token"><div class="swatch" style="background:#1d5c57"></div><p><strong>Primary</strong>#1D5C57</p></div>
+              <div class="token"><div class="swatch" style="background:#e6f1ee"></div><p><strong>Secondary</strong>#E6F1EE</p></div>
+              <div class="token"><div class="swatch" style="background:#f5f8f7"></div><p><strong>Background</strong>#F5F8F7</p></div>
+              <div class="token"><div class="swatch" style="background:#172b29"></div><p><strong>Text</strong>#172B29</p></div>
+              <div class="token"><div class="swatch" style="background:#176b4d"></div><p><strong>Success</strong>#176B4D</p></div>
+              <div class="token"><div class="swatch" style="background:#805300"></div><p><strong>Warning</strong>#805300</p></div>
+              <div class="token"><div class="swatch" style="background:#b42318"></div><p><strong>Error</strong>#B42318</p></div>
+            </div>
+            <h3 style="font-size:18px;margin:25px 0 10px">Dark theme tokens</h3>
+            <div class="token-grid">
+              <div class="token"><div class="swatch" style="background:#a7ded3"></div><p><strong>Primary</strong>#A7DED3</p></div>
+              <div class="token"><div class="swatch" style="background:#243c39"></div><p><strong>Secondary</strong>#243C39</p></div>
+              <div class="token"><div class="swatch" style="background:#101b1a"></div><p><strong>Background</strong>#101B1A</p></div>
+              <div class="token"><div class="swatch" style="background:#f2f7f6"></div><p><strong>Text</strong>#F2F7F6</p></div>
+              <div class="token"><div class="swatch" style="background:#91d6b3"></div><p><strong>Success</strong>#91D6B3</p></div>
+              <div class="token"><div class="swatch" style="background:#f4ce79"></div><p><strong>Warning</strong>#F4CE79</p></div>
+              <div class="token"><div class="swatch" style="background:#ffaaa2"></div><p><strong>Error</strong>#FFAAA2</p></div>
+            </div>
+            <p class="theme-copy"><strong>Typography:</strong> Manrope 700–800 for display headings; DM Sans 400–700 for body, labels and controls. Body 16px / 1.6, supporting text 13–14px, section headings 29–39px, hero heading 38–62px. <strong>Spacing:</strong> 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80px. <strong>Shape:</strong> 10px controls, 16px cards, 24px feature panels, pill buttons. <strong>Elevation:</strong> subtle card shadow, medium form/hover shadow, large hero visual shadow. <strong>Buttons:</strong> 48px minimum height, bold label, full-radius shape, visible focus ring; primary teal for the main action, outlined secondary for alternatives.</p>
+            <p class="theme-copy"><strong>Alternative considered:</strong> cobalt blue with bright orange accents. It was rejected because it felt more like a financial dashboard and made the emergency colour compete with routine calls to action. The teal palette better supports a calm care environment.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✚</span><span><span class="brand-name">Sample City Clinic</span><span class="brand-caption">Care with clarity</span></span></a>
+      <p>Sample clinic prototype · Contact and booking details are illustrative.</p>
+      <div class="footer-links"><a href="#about">About</a><a href="#doctors">Doctors</a><a href="#appointment">Appointment</a><a href="#design-system">Theme sheet</a></div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const menuToggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('primaryNav');
+
+      const setTheme = theme => {
+        root.dataset.theme = theme;
+        const dark = theme === 'dark';
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeToggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+        themeIcon.innerHTML = dark
+          ? '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+          : '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#101b1a' : '#f5f8f7');
+        try { localStorage.setItem('sampleClinicTheme', theme); } catch (_) {}
+      };
+      let initialTheme = 'light';
+      try { initialTheme = localStorage.getItem('sampleClinicTheme') || 'light'; } catch (_) {}
+      setTheme(initialTheme);
+      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      menuToggle.addEventListener('click', () => {
+        const open = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!open));
+        menuToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+        nav.classList.toggle('open', !open);
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+      }));
+
+      const filter = document.getElementById('availabilityFilter');
+      const cards = [...document.querySelectorAll('.doctor-card')];
+      const noDoctors = document.getElementById('noDoctors');
+      const applyFilter = () => {
+        const value = filter.value;
+        let shown = 0;
+        cards.forEach(card => {
+          const visible = value === 'all' || card.dataset.status === value;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        noDoctors.hidden = shown !== 0;
+      };
+      filter.addEventListener('change', applyFilter);
+      document.getElementById('clearFilter').addEventListener('click', () => {
+        filter.value = 'all';
+        applyFilter();
+        filter.focus();
+      });
+
+      const form = document.getElementById('appointmentForm');
+      const status = document.getElementById('formStatus');
+      const submit = document.getElementById('submitButton');
+      const dateInput = document.getElementById('date');
+      const now = new Date();
+      const dateLocal = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      dateInput.min = dateLocal;
+
+      document.querySelectorAll('.book-doctor').forEach(button => {
+        button.addEventListener('click', () => {
+          document.getElementById('doctor').value = button.dataset.doctor;
+          document.getElementById('department').value = button.dataset.department;
+          document.getElementById('appointment').scrollIntoView({behavior: 'smooth'});
+          window.setTimeout(() => document.getElementById('patientName').focus({preventScroll: true}), 500);
+        });
+      });
+
+      const setFieldError = (field, message) => {
+        const input = document.getElementById(field);
+        const error = document.getElementById(field + 'Error');
+        if (!input || !error) return;
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        error.textContent = message;
+      };
+      const clearErrors = () => ['patientName', 'phone', 'email', 'age', 'department', 'date', 'time'].forEach(id => setFieldError(id, ''));
+
+      form.addEventListener('input', event => {
+        if (event.target.id) setFieldError(event.target.id, '');
+        status.className = 'form-status';
+        status.textContent = '';
+      });
+      form.addEventListener('change', event => {
+        if (event.target.id) setFieldError(event.target.id, '');
+      });
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        clearErrors();
+        status.className = 'form-status';
+        status.textContent = '';
+        let valid = true;
+        const name = document.getElementById('patientName');
+        const phone = document.getElementById('phone');
+        const email = document.getElementById('email');
+        const age = document.getElementById('age');
+        const department = document.getElementById('department');
+        const date = document.getElementById('date');
+        const time = document.getElementById('time');
+        const phoneDigits = phone.value.replace(/\D/g, '');
+
+        if (!name.value.trim()) { setFieldError('patientName', 'Please enter your name.'); valid = false; }
+        if (!phone.value.trim()) { setFieldError('phone', 'Please enter a phone number.'); valid = false; }
+        else if (phoneDigits.length < 10) { setFieldError('phone', 'Enter at least 10 digits.'); valid = false; }
+        if (email.value && !email.validity.valid) { setFieldError('email', 'Enter a valid email address.'); valid = false; }
+        if (age.value && (Number(age.value) < 0 || Number(age.value) > 120)) { setFieldError('age', 'Enter an age between 0 and 120.'); valid = false; }
+        if (!department.value) { setFieldError('department', 'Choose a department.'); valid = false; }
+        if (!date.value) { setFieldError('date', 'Choose a preferred date.'); valid = false; }
+        else if (date.value < dateLocal) { setFieldError('date', 'Choose today or a future date.'); valid = false; }
+        if (!time.value) { setFieldError('time', 'Choose a preferred time.'); valid = false; }
+
+        if (!valid) {
+          status.className = 'form-status show error';
+          status.textContent = 'Please review the highlighted fields and try again.';
+          const firstInvalid = form.querySelector('[aria-invalid="true"]');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        submit.disabled = true;
+        submit.innerHTML = '<span class="loading-dot" aria-hidden="true"></span> Preparing request…';
+        status.className = 'form-status show loading';
+        status.textContent = 'Checking your appointment details…';
+        window.setTimeout(() => {
+          status.className = 'form-status show success';
+          status.textContent = 'Your request is ready. This is a front-end demonstration only; no appointment has been sent or booked.';
+          submit.disabled = false;
+          submit.innerHTML = 'Request appointment <span aria-hidden="true">→</span>';
+          status.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>
