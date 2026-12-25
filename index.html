@@ -221,7 +221,6 @@
     .field-full { grid-column: 1 / -1; }
     .field label, .fieldset-label { display: block; color: var(--muted-strong); font-size: 12px; font-weight: 700; margin-bottom: 7px; }
     .required { color: var(--error); }
-    .optional {color : var(--muted); font-size: 11px;font-weight: 400; margin-left: 4px;}
     .field input, .field select, .field textarea { width: 100%; min-height: 47px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
     .field textarea { resize: vertical; min-height: 94px; }
     .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
@@ -444,8 +443,8 @@
           <div class="form-grid">
             <div class="field"><label for="patientName">Full name <span class="required">*</span></label><input id="patientName" name="patientName" autocomplete="name" placeholder="e.g. Asha Patel" required><span class="field-error" id="patientNameError"></span></div>
             <div class="field"><label for="phone">Phone number <span class="required">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit phone number" required><span class="field-error" id="phoneError"></span></div>
-            <div class="field"><label for="email">Email address <span class="optional">(optional)</span> </label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="field-error" id="emailError"></span></div>
-            <div class="field"><label for="age">Age <span class="optional">(optional)</span> </label><input id="age" name="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Age in years"><span class="field-error" id="ageError"></span></div>
+            <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><span class="field-error" id="emailError"></span></div>
+            <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Age in years"><span class="field-error" id="ageError"></span></div>
             <div class="field"><label for="department">Department <span class="required">*</span></label><select id="department" name="department" required><option value="">Choose a department</option><option>General Medicine</option><option>Child Care</option><option>Skin Care</option><option>Heart Care</option><option>Dental Care</option></select><span class="field-error" id="departmentError"></span></div>
             <div class="field"><label for="doctor">Preferred doctor</label><select id="doctor" name="doctor"><option value="">No preference</option><option>Dr. A. Example</option><option>Dr. B. Example</option><option>Dr. C. Example</option><option>Dr. D. Example</option><option>Dr. E. Example</option><option>Dr. F. Example</option></select><span class="field-error" id="doctorError"></span></div>
             <div class="field"><label for="date">Preferred date <span class="required">*</span></label><input id="date" name="date" type="date" required><span class="field-error" id="dateError"></span></div>
